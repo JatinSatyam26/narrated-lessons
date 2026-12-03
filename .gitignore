@@ -1,0 +1,18 @@
+# Built pages and everything personal the programs save
+out/
+tutor/
+sources_check/
+questions.json
+interviews.json
+Lessons.html
+Example lessons.html
+prof/
+*.tmp
+.env
+# Work files of kit.py
+tts.json
+tts.ps1
+check.html
+check_*.png
+*.wav
+__pycache__/
