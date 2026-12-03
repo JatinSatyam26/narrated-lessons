@@ -10,7 +10,7 @@ COURSE = {'title': 'Ask the Robot Cell, one slide at a time',
  'rate': -1,
  'say': {'MQTT': 'M Q T T', 'SQL': 'S Q L', 'MTTR': 'M T T R', 'QoS': 'Q o S', 'edge_node.py': 'edge node dot p y'},
  'notes_title': 'Your speaking notes for this slide',
- 'sources': [str(W / x) for x in ('README.md', 'assistant', 'cloud', 'docs/cell_modbus_map.md', 'docs/make_architecture.py', 'docs/presentation/final_presentation.pptx', 'edge', 'eval', 'schemas', 'sql', 'wafercell', 'tools', 'sim', 'upstream', 'data/bench3/README.md', 'data/campaign_2026-12-02/README.md', 'data/campaign_2026-12-02/campaign_scores.json')]
+ 'sources': [str(W / x) for x in ('README.md', 'assistant', 'cloud', 'docs/cell_modbus_map.md', 'docs/make_architecture.py', 'docs/presentation/README.md', 'docs/presentation/final_presentation.pptx', 'edge', 'eval', 'schemas', 'sql', 'wafercell', 'tools', 'sim', 'upstream', 'data/bench3/README.md', 'data/campaign_2026-12-02/README.md', 'data/campaign_2026-12-02/campaign_scores.json')]
             + [str(x) for x in (G.parent / 'Term Paper/JatinSatyam_TermPaper_Full.docx',) if x.exists()]}
 L = [{'t': 'Title',
   'big': 'What is this project, in one breath?',
@@ -29,8 +29,9 @@ L = [{'t': 'Title',
         ('Now look at the gold line on your slide. Read-only means you only look, you never control. Five-layer means the system has five parts stacked on each other. Pipeline means data flows '
          'through it, like water in a pipe.',
          {'i': 's1', 'r': [64, 250, 690, 38]}),
-        ('One more important thing. You did not build the robots or their program. Alonso and the cell team did. You built the data system on top. Say this clearly. It is honest, and it makes your '
-         'own part very clear.',
+        ('One more important thing: who built what. Alonso wrote the PLC program and the robot programs. You and Alonso built the rest of the cell together. And you alone built the data system on top.',
+         {'i': 's1', 'r': [540, 395, 360, 75]}),
+        ('Your slide says, Alonso and the cell team. But the team is only you two. So say it the clear way. It is honest to Alonso, and it is fair to you.',
          {'i': 's1', 'r': [540, 395, 360, 75]})],
   'own': 'The cell had no memory. I gave it one, and you can ask it questions. I only read; I never control.',
   'terms': [('Cell', 'A group of machines doing one job together'),
@@ -38,10 +39,10 @@ L = [{'t': 'Title',
             ('Fault', 'The machine stopped because something went wrong'),
             ('IIoT', 'Industrial Internet of Things: connecting factory machines so their data can be used')],
   'qa': [('What did you build, and what did others build?',
-          'The cell team built the cell: the robots’ programs, the PLC program and the operator screen. I built the edge, cloud and application parts that record and explain what the cell does.')],
+          'Alonso wrote the PLC program and the robot bridges. He and I built the rest of the cell together: the hardware setup, the vision bridge, the simulator and the operator screen. On my own I built the edge, cloud and application parts that record and explain what the cell does.')],
   'notes': 'Good afternoon. I am Jatin Satyam. I did this project alone, with Dr. Ameri’s approval.\n'
            'My project is called “Ask the Robot Cell.” When our robot cell stops, nobody can tell later what went wrong. I built a system that records it, so you can look it up, or just ask.\n'
-           'The cell itself was built by Alonso Preciado Martinez and the cell team. I built the data system on top of it.'},
+           'Alonso Preciado Martinez wrote the PLC program and the robot bridges, and we built the rest of the cell together. The data system on top is my own work.'},
  {'t': 'Problem and objectives',
   'big': 'Why did this need to exist?',
   'b': [('Every machine cell needs a boss. Here the boss is a PLC. That is a small, tough industrial computer. It tells each robot when to move.', {'d': 'memory', 'k': 0, 'p': {}}),
@@ -87,7 +88,7 @@ L = [{'t': 'Title',
         ('Floor five is the application. This is what people see. A Grafana dashboard with charts. And an AI assistant that answers questions.', {'d': 'layers', 'k': 5, 'p': {}}),
         ('Now the same thing on your real slide. The bottom row is floor one. When you present, put your finger here first, and move up.', {'i': 's3', 'r': [190, 392, 580, 54]}),
         ('This is the edge row, the heart of your own work. Notice the arrows around it. They all point up. Nothing goes back down to the cell.', {'i': 's3', 'r': [190, 270, 580, 54]}),
-        ('You may be asked, what is the dashed line on the left? That is the cell team’s own operator screen. It talks to the PLC directly, because operators must press start and reset. It is not '
+        ('You may be asked, what is the dashed line on the left? That is the operator screen of the cell. You and Alonso built it together, but it is not part of this project. It talks to the PLC directly, because operators must press start and reset. It is not '
          'part of your data path.',
          {'i': 's3', 'r': [190, 148, 200, 250]}),
         ('People will also ask why you chose each tool. Learn these four short reasons. Modbus, because the PLC already speaks it. MQTT, because it is light and confirms every message. Azure, '
@@ -106,7 +107,7 @@ L = [{'t': 'Title',
            'Layer 3 is the edge: a Python program on my laptop. It reads the PLC ten times a second and keeps only the important changes.\n'
            'Layer 4 is the cloud. Azure IoT Hub receives the messages, because it gives each device its own key. Then a Postgres database stores them.\n'
            'Layer 5 is what people use: a Grafana dashboard, and an AI assistant that can only read.\n'
-           'The dashed line is the cell team’s own operator screen. It is separate from my work. My system never writes to the cell.'},
+           'The dashed line is the cell’s own operator screen. It is separate from this project. My system never writes to the cell.'},
  {'t': 'Layer 1: Physical device',
   'big': 'Where the numbers are born',
   'b': [('Floor one, the real machines. Let us follow one wafer, so you can picture it when you talk.', {'d': 'cell', 'k': 0, 'p': {}}),
@@ -121,7 +122,7 @@ L = [{'t': 'Title',
          {'d': 'regs', 'k': 2, 'p': {}}),
         ('You read all 29 values every 100 milliseconds. That is ten times every second. 29 times 10 is 290 values a second. That is where the number 290 on your slides comes from.',
          {'i': 's4', 'r': [64, 266, 452, 62]}),
-        ('Last point, the simulator. You cannot bring robots to class. So the demo uses the cell team’s simulator. It follows the same PLC program, and its conveyor times were measured on the real '
+        ('Last point, the simulator. You cannot bring robots to class. So the demo uses the cell’s own simulator, which you and Alonso made. It follows the same PLC program, and its conveyor times were measured on the real '
          'cell. Only the pretend robot jobs are shorter. So your system sees the same kind of numbers. Be open that it is a simulator.',
          {'i': 's4', 'r': [64, 367, 452, 42]})],
   'own': 'I read 12 numbers and 17 on/off switches, ten times a second. That is about 290 values a second.',
@@ -132,7 +133,7 @@ L = [{'t': 'Title',
   'notes': 'Layer 1 is real hardware. An Allen-Bradley Micro850 PLC runs two robots, a Dobot M1 Pro and a myCobot Pro 600, plus a conveyor and a camera that passes or rejects each wafer.\n'
            'I read 29 values every 100 milliseconds: the current step, the robot status, the sensors, the camera result and the fault code.\n'
            'I ran it on the real cell on two days. We had 14 starts, and two of them were full cycles.\n'
-           'For the demo I use the cell team’s simulator, because I cannot bring the robots here. It is realistic because it follows the same PLC program, with conveyor times measured on the real '
+           'For the demo I use the cell’s own simulator, because I cannot bring the robots here. It is realistic because it follows the same PLC program, with conveyor times measured on the real '
            'cell.'},
  {'t': 'Layer 2: Network',
   'big': 'Two roads for the data',
@@ -151,7 +152,7 @@ L = [{'t': 'Title',
         ('Now your strongest proof, the big zero. You recorded all the Modbus traffic to the PLC for 91 minutes, while the real cell was running. Your program made more than 300 thousand read '
          'requests, and zero writes.',
          {'i': 's5', 'r': [64, 293, 240, 90]}),
-        ('If somebody points at the 56 writes, stay calm. Those came from the cell team’s robot programs and operator screen. They are supposed to write, because they run the cell.',
+        ('If somebody points at the 56 writes, stay calm. Those came from the cell’s own robot programs and operator screen. They are supposed to write, because they run the cell.',
          {'i': 's5', 'r': [300, 293, 596, 90]}),
         ('And be careful with one word. Do not say the system is secure. Modbus has no password at all. Say this instead: my project adds no new way to control the cell.',
          {'d': 'quote', 'k': 0, 'p': {'text': '“My project adds no new way to control the cell.”'}})],
@@ -168,7 +169,7 @@ L = [{'t': 'Title',
            'From the PLC to my laptop, I use Modbus TCP, and only the two read commands. Nothing on the cell had to change.\n'
            'From my laptop to Azure, I use MQTT with encryption. Each event is one small JSON message.\n'
            'How do I know it only reads? I recorded the network traffic for 91 minutes during a real run. My program sent more than 300,000 read requests and zero writes. The 56 writes in that '
-           'recording came from the cell team’s own programs, and that is normal.'},
+           'recording came from the cell’s own programs, and that is normal.'},
  {'t': 'Layer 3: Edge gateway',
   'big': 'The smart helper next to the machine',
   'b': [('Floor three is your program, edge_node.py. Think of it as a careful assistant who sits next to the machine with a notebook. This assistant has five jobs.', {'d': 'edge', 'k': 0, 'p': {}}),
@@ -367,7 +368,7 @@ L = [{'t': 'Title',
   'b': [('The last content slide. Keep it short. Repeat your main idea: the cell now has a memory, and you can ask it questions.', {'i': 's12', 'r': [60, 84, 720, 104]}),
         ('Remember the whiteboard from lesson two? The machine still wipes its whiteboard. But now everything is in the notebook first.', {'d': 'memory', 'k': 3, 'p': {}}),
         ('Next step one is the network. Modbus has no password. Anyone on the same network could talk to the PLC. So put a firewall in front of it. A firewall is like a guard with a guest list. Your '
-         'edge may only read, and the cell team’s programs may do their job. Nobody else gets in.',
+         'edge may only read, and the cell’s own programs may do their job. Nobody else gets in.',
          {'d': 'wall', 'k': 2, 'p': {}}),
         ('Next step two is alerts. Today, somebody has to look at the dashboard. Next, the system should send a message by itself when the cell goes down. And with more cycles, you can look for what '
          'fault 3 has in common.',

@@ -65,6 +65,6 @@ The result is in `project course/out/`. The narration is already in `aud/`.
 
 ## Credits
 
-Made by Jatin Satyam with Claude Code. The robot cell in the example course (its hardware, PLC program, robot and vision bridges, simulator and operator screen) is the work of Alonso Preciado Martinez and the cell team at ASU Polytechnic.
+Made by Jatin Satyam with Claude Code. In the robot cell of the example course, at ASU Polytechnic, the PLC program and the robot bridges are the work of Alonso Preciado Martinez. The rest of the cell (hardware setup, vision bridge, simulator and operator screen) was built by Alonso Preciado Martinez and Jatin Satyam together. The slide pictures in the course are from before this credit was corrected.
 
 Ideas for later, not built: flash cards from the saved questions, and one home page for all courses.
